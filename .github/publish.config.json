@@ -4,7 +4,8 @@
   "packageId": "nelim.skillicons",
   "releaseTitle": "Skill Icons {version}",
   "requirePaths": [
-    "1.6/Assemblies/SkillIcons.dll"
+    "1.6/VSE/Assemblies/SkillIcons.dll",
+    "1.6/Vanilla/Assemblies/SkillIcons.dll"
   ],
   "forbidPaths": [],
   "previewFile": "About/Preview.png",

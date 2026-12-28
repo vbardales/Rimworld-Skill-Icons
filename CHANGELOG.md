@@ -3,6 +3,16 @@
 Format inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This file serves the repository and the writing of Steam patch notes; RimWorld does not display it in game.
 
+## [Unreleased]
+
+### Added
+
+- Standalone vanilla mode without Vanilla Skills Expanded: `loadFolders.xml` now loads `1.6/VSE/Assemblies/SkillIcons.dll` when `vanillaexpanded.skills` is active and `1.6/Vanilla/Assemblies/SkillIcons.dll` when it is absent, preserving the same settings contract, work-tab controls, animations (Minor/Major), optional "no passion" icon, and RIMMSQOL shortcut.
+
+### Changed
+
+- Vanilla Skills Expanded is now an optional mod (`loadAfter`) instead of a required dependency in `Mod/About/About.xml`.
+
 ## [1.0.3] - 2026-10-11
 
 ### Fixed

@@ -38,7 +38,7 @@ arguments (a `--replace` without `--gallery-dir` or `--description-markdown` sil
 
 ```bash
 bash /c/Users/nelim/Documents/rimworld/Rimworld-Release-Admin/scripts/generate-publish-workflow.sh "$PWD" --check
-bash /c/Users/nelim/Documents/rimworld/Rimworld-Release-Admin/scripts/generate-publish-workflow.sh "$PWD" --workshop-id 3805383957 --package-id nelim.skillicons --release-title "Skill Icons {version}" --require 1.6/Assemblies/SkillIcons.dll --gallery-dir Art/Gallery --description-markdown PUBLICATION.md --description-heading "^## Steam description$" --replace
+bash /c/Users/nelim/Documents/rimworld/Rimworld-Release-Admin/scripts/generate-publish-workflow.sh "$PWD" --workshop-id 3805383957 --package-id nelim.skillicons --release-title "Skill Icons {version}" --require 1.6/VSE/Assemblies/SkillIcons.dll --require 1.6/Vanilla/Assemblies/SkillIcons.dll --gallery-dir Art/Gallery --description-markdown PUBLICATION.md --description-heading "^## Steam description$" --replace
 ```
 
 Generate from a clean checkout, then run `node --test '.github/tests/*.test.mjs'` and commit `.github/`.
@@ -95,14 +95,13 @@ Accepted: drop `candidate`. Refused: delete. Approved images stay until an accep
 
 ## Dependencies and DLCs
 
-**No DLC is required.** `supportedVersions` declares 1.6 only and `loadFolders.xml` has no
-`IfModActive` branch.
+**No DLC is required.** `supportedVersions` declares 1.6 only (1.7 pending full green pass) and `loadFolders.xml` branches on `vanillaexpanded.skills` (`IfModActive` -> `1.6/VSE`, `IfModNotActive` -> `1.6/Vanilla`).
 
 | Declared | packageId | Actually required |
 |---|---|---|
 | Harmony | `brrainz.harmony` | Yes — the mod patches by transpiler |
-| Vanilla Skills Expanded | `vanillaexpanded.skills` | Yes — the C# does `using VSE.Passions`; without `PassionDef` the assembly does not load |
-| Alpha Skills | `sarg.alphaskills` | No. No `.cs` file references it and the DLL carries no reference. Since 2026-10-08 it is only in `loadAfter` (owner decision, PUBLISHING.md: an unreferenced mod is `loadAfter`, not `modDependencies`). Without it the mod draws the VSE passions and 26 of its 85 textures go unused; its patches are `<success>Always</success>` and go inert. |
+| Vanilla Skills Expanded | `vanillaexpanded.skills` | No (`loadAfter` only). When active, `1.6/VSE/Assemblies/SkillIcons.dll` loads for all VSE/Alpha Skills passions; when absent, `1.6/Vanilla/Assemblies/SkillIcons.dll` loads for vanilla's Minor, Major and optional None passions with the same settings and work-tab controls. |
+| Alpha Skills | `sarg.alphaskills` | No. No `.cs` file references it and the DLL carries no reference. Since 2026-10-08 it is only in `loadAfter` (owner decision, PUBLISHING.md: an unreferenced mod is `loadAfter`, not `modDependencies`). Without it the mod draws the VSE (or vanilla) passions and its patches are `<success>Always</success>` and go inert. |
 
 `loadAfter` also carries `oracle.skills.retexture`, for the texture-path collision, without making
 it a dependency.
@@ -159,7 +158,9 @@ approving, it replaces the page description. Keep the order AUDIT.md requires: b
 Steam allows 8000 bytes; the current text is about 4500. Moved here from `Mod/README.template.md` (removed) with the text unchanged.
 
 ```markdown
-A unified passion icon set for [Vanilla Skills Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=3400246558) and [Alpha Skills](https://steamcommunity.com/sharedfiles/filedetails/?id=3448953006).
+A unified passion icon set for RimWorld, with full support for [Vanilla Skills Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=3400246558) and [Alpha Skills](https://steamcommunity.com/sharedfiles/filedetails/?id=3448953006) (both optional).
+
+Without Vanilla Skills Expanded, the mod works standalone on RimWorld's vanilla passions (Minor, Major and the optional "no passion" icon) with the same animations, settings and work-tab controls. With VSE and/or Alpha Skills installed, the full set of passions unlocks automatically.
 
 ## Passions
 

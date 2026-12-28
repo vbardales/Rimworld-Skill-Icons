@@ -4,7 +4,9 @@
   <author>Nelim</author>
   <url>https://github.com/vbardales/Rimworld-Skill-Icons</url>
   <packageId>nelim.skillicons</packageId>
-  <description>A unified passion icon set for Vanilla Skills Expanded (https://steamcommunity.com/sharedfiles/filedetails/?id=3400246558) and Alpha Skills (https://steamcommunity.com/sharedfiles/filedetails/?id=3448953006).
+  <description>A unified passion icon set for RimWorld, with full support for Vanilla Skills Expanded (https://steamcommunity.com/sharedfiles/filedetails/?id=3400246558) and Alpha Skills (https://steamcommunity.com/sharedfiles/filedetails/?id=3448953006) (both optional).
+
+Without Vanilla Skills Expanded, the mod works standalone on RimWorld's vanilla passions (Minor, Major and the optional "no passion" icon) with the same animations, settings and work-tab controls. With VSE and/or Alpha Skills installed, the full set of passions unlocks automatically.
 
 Passions
 
