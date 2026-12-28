@@ -67,7 +67,7 @@ public sealed class SkillIconsMod : Mod
         // in memory.
         try
         {
-            var dll = System.IO.Path.Combine(content.RootDir, "1.6", "Assemblies", "SkillIcons.dll");
+            var dll = System.IO.Path.Combine(content.RootDir, "1.6", "VSE", "Assemblies", "SkillIcons.dll");
             if (System.IO.File.Exists(dll))
                 Log.Message("[SkillIcons] assembly dated "
                     + System.IO.File.GetLastWriteTime(dll).ToString("yyyy-MM-dd HH:mm:ss"));

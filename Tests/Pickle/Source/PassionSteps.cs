@@ -1,36 +1,17 @@
 using System;
+using System.Collections;
 using System.Linq;
+using System.Reflection;
 using RimWorld;
 using RimWorks.Pickle;
 using Verse;
-using VSE.Passions;
 
 namespace SkillIcons.PickleSteps
 {
     /// <summary>
-    /// Setting a colonist's skill passion state. Pickle's own generic vocabulary
-    /// (Pickle/Features/pawn-steps.feature, "X" skill "Shooting" is set to level 12) sets a
-    /// skill's LEVEL but has no equivalent for passion state, so this file fills that one gap.
-    ///
-    /// Two distinct mechanisms are in play here, and this comment is deliberately explicit about
-    /// which is which, because only one of them is fully under this suite's control:
-    ///
-    ///  - Vanilla's own Passion enum (None/Minor/Major, RimWorld.SkillRecord.passion) is the one
-    ///    axis every RimWorld installation has, whatever mods are present. Setting it is a plain
-    ///    public field write and is not in question.
-    ///
-    ///  - Vanilla Skills Expanded's and Alpha Skills' own richer PassionDefs - the heart-shaped set
-    ///    this mod actually themes - are layered on top, and some of them (about twenty, confirmed
-    ///    by reflection against the installed VSE.dll/AlphaSkills.dll while writing this file) are
-    ///    driven by a HediffComp that decides, moment to moment, from the pawn's REAL state -
-    ///    "is this pawn actually nude right now", "is this pawn actually in pain right now" - and
-    ///    so on, whether the "_Active"/triggered variant currently applies. GrantPassionDef below
-    ///    adds the Hediff PassionDef.hediffToAdd names, which is the honest limit of what a
-    ///    scenario can force without also faking each of those twenty different real-world
-    ///    conditions: it makes the passion type assigned and its own comp running, free to decide -
-    ///    it does NOT and cannot guarantee the def ends up in its triggered state. That is
-    ///    confirmed only by static reflection against the installed assemblies, never by seeing it
-    ///    actually draw; say so wherever a feature file uses this step, not just here.
+    /// Setting a colonist's skill passion state. Works both with Vanilla Skills Expanded
+    /// (PassionDef resolved by reflection so this assembly loads cleanly without VSE) and in
+    /// vanilla mode (None/Minor/Major).
     /// </summary>
     [PickleSteps]
     public class PassionSteps
@@ -52,32 +33,38 @@ namespace SkillIcons.PickleSteps
             Skill(ctx, nickname, skillDefName).passion = Passion.None;
         }
 
-        /// <summary>
-        /// Assigns a real, installed PassionDef (by defName, e.g. "VSE_Natural" or
-        /// "AS_NudistPassion") to a skill: stores the def as VSE does (its index in the passion byte) so VSE's own drawing code
-        /// treats the skill as passionate at all (without that, nothing this mod patches runs for
-        /// this skill regardless of which def exists), then grants the def's own Hediff if it
-        /// declares one. See the file header for what this does and does not prove about the
-        /// triggered/dormant state.
-        /// </summary>
         [Given("SkillIcons grants {string} skill {string} the passion def {string}")]
         public void GrantPassionDef(PickleContext ctx, string nickname, string skillDefName, string passionDefName)
         {
+            var passionDefType = GenTypes.GetTypeInAnyAssembly("VSE.Passions.PassionDef");
+            ctx.Require(passionDefType != null,
+                "VSE.Passions.PassionDef is not loaded: GrantPassionDef requires Vanilla Skills Expanded");
+
             var pawn = Colonist(ctx, nickname);
             var skill = Skill(ctx, nickname, skillDefName);
-            var def = DefDatabase<PassionDef>.GetNamedSilentFail(passionDefName);
-            ctx.Require(def != null, $"no PassionDef is named '{passionDefName}'; installed: " +
-                string.Join(", ", DefDatabase<PassionDef>.AllDefsListForReading.Select(d => d.defName)));
 
-            // VSE stores the PassionDef as an index in the vanilla passion byte (PassionManager.Passions[index]).
-            skill.passion = (Passion)(byte)def.index;
-
-            if (def.hediffToAdd != null)
+            var dbType = typeof(DefDatabase<>).MakeGenericType(passionDefType);
+            var getNamed = dbType.GetMethod("GetNamedSilentFail", BindingFlags.Public | BindingFlags.Static);
+            var def = getNamed.Invoke(null, new object[] { passionDefName });
+            if (def == null)
             {
-                var hediff = HediffMaker.MakeHediff(def.hediffToAdd, pawn);
+                var allProp = dbType.GetProperty("AllDefsListForReading", BindingFlags.Public | BindingFlags.Static);
+                var all = ((IEnumerable)allProp.GetValue(null)).Cast<Def>().Select(d => d.defName);
+                ctx.Require(false, $"no PassionDef is named '{passionDefName}'; installed: " + string.Join(", ", all));
+            }
+
+            var indexField = passionDefType.GetField("index", BindingFlags.Public | BindingFlags.Instance);
+            var index = Convert.ToByte(indexField.GetValue(def));
+            skill.passion = (Passion)index;
+
+            var hediffField = passionDefType.GetField("hediffToAdd", BindingFlags.Public | BindingFlags.Instance);
+            var hediffDef = hediffField?.GetValue(def) as HediffDef;
+            if (hediffDef != null)
+            {
+                var hediff = HediffMaker.MakeHediff(hediffDef, pawn);
                 pawn.health.AddHediff(hediff);
-                ctx.Require(pawn.health.hediffSet.HasHediff(def.hediffToAdd),
-                    $"granting '{def.hediffToAdd.defName}' to '{nickname}' did not take");
+                ctx.Require(pawn.health.hediffSet.HasHediff(hediffDef),
+                    $"granting '{hediffDef.defName}' to '{nickname}' did not take");
             }
         }
 

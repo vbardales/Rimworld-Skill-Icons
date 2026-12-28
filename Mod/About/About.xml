@@ -67,11 +67,6 @@ Source code on GitHub (https://github.com/vbardales/Rimworld-Skill-Icons)</descr
       <displayName>Harmony</displayName>
       <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077</steamWorkshopUrl>
     </li>
-    <li>
-      <packageId>vanillaexpanded.skills</packageId>
-      <displayName>Vanilla Skills Expanded</displayName>
-      <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=3400246558</steamWorkshopUrl>
-    </li>
   </modDependencies>
   <loadAfter>
     <li>brrainz.harmony</li>

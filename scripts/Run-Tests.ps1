@@ -53,8 +53,10 @@ function ItSkip([string]$name, [string]$why) {
 }
 
 # ---------------------------------------------------------------- assembly loading
-$modDll = Join-Path $ModRoot 'Mod\1.6\Assemblies\SkillIcons.dll'
-if (-not (Test-Path $modDll)) { throw "SkillIcons.dll not found at $modDll" }
+$modDll = Join-Path $ModRoot 'Mod\1.6\VSE\Assemblies\SkillIcons.dll'
+if (-not (Test-Path $modDll)) { throw "SkillIcons.dll (VSE) not found at $modDll" }
+$vanillaDll = Join-Path $ModRoot 'Mod\1.6\Vanilla\Assemblies\SkillIcons.dll'
+if (-not (Test-Path $vanillaDll)) { throw "SkillIcons.dll (Vanilla) not found at $vanillaDll" }
 
 # Loading the DLL locks the file for the life of this process, so a build that runs right
 # after would fail to overwrite it. Load a scratch copy instead.

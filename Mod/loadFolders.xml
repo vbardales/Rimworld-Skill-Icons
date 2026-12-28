@@ -3,5 +3,7 @@
   <v1.6>
     <li>/</li>
     <li>1.6</li>
+    <li IfModActive="vanillaexpanded.skills">1.6/VSE</li>
+    <li IfModNotActive="vanillaexpanded.skills">1.6/Vanilla</li>
   </v1.6>
 </loadFolders>
