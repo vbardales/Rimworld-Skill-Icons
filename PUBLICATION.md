@@ -144,6 +144,17 @@ Written at upload time, in the Change Notes tab, and easy to forget because noth
 until the form is already open. Unlike the description, these DO go out again on every update -
 they are the one field of the page that can be corrected freely. BBCode works.
 
+### 1.1.0
+
+```text
+[h3]1.1.0 - Skill Icons[/h3]
+
+[list]
+[*][b]Vanilla Skills Expanded is now optional[/b]: Skill Icons now works standalone on RimWorld 1.6 without VSE (using its own vanilla assembly via [code]loadFolders.xml[/code] for Minor, Major and the optional "no passion" icon, with the same animations, settings, work-tab controls and RIMMSQOL shortcut).
+[*][b]Full VSE & Alpha Skills support unchanged[/b]: when Vanilla Skills Expanded is active, the existing VSE assembly loads automatically with all 40+ animated passion icons.
+[/list]
+```
+
 ### Next version
 
 Write the change note here as a fenced block under `### <version>` before the dry-run (the CI reads it from the commit). Sent notes (1.0.0, 1.0.2, 1.0.3): `docs/runs/publication-sent-texts-2026-09-to-10.md`; the latest published version is 1.0.3.
