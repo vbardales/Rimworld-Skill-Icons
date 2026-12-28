@@ -35,6 +35,34 @@ public static class VanillaPassionAnimations
         }
     }
 
+    private static Texture2D minorGrayIcon;
+    private static bool minorGrayTried;
+    private static Texture2D MinorGrayIcon
+    {
+        get
+        {
+            if (minorGrayTried) return minorGrayIcon;
+            minorGrayTried = true;
+            minorGrayIcon = ContentFinder<Texture2D>.Get("UI/Icons/PassionMinorGray", false)
+                ?? WidgetsWork.PassionWorkboxMinorIcon;
+            return minorGrayIcon;
+        }
+    }
+
+    private static Texture2D majorGrayIcon;
+    private static bool majorGrayTried;
+    private static Texture2D MajorGrayIcon
+    {
+        get
+        {
+            if (majorGrayTried) return majorGrayIcon;
+            majorGrayTried = true;
+            majorGrayIcon = ContentFinder<Texture2D>.Get("UI/Icons/PassionMajorGray", false)
+                ?? WidgetsWork.PassionWorkboxMajorIcon;
+            return majorGrayIcon;
+        }
+    }
+
     static VanillaPassionAnimations()
     {
         var harmony = new Harmony("nelim.skillicons");
@@ -77,8 +105,8 @@ public static class VanillaPassionAnimations
             return SkillUiIcon(passion);
 
         return passion == Passion.Major
-            ? WidgetsWork.PassionWorkboxMajorIcon
-            : WidgetsWork.PassionWorkboxMinorIcon;
+            ? MajorGrayIcon
+            : MinorGrayIcon;
     }
 
     private static bool EnCouleur(Passion passion)
