@@ -19,7 +19,7 @@
 # The "was patched by mod" steps matter as much as the values. Without them a fix could read
 # correct because Alpha Skills repaired it upstream while this mod's patch silently stopped
 # matching - the exact failure <success>Always</success> is designed to hide.
-@review
+@review @timeout:30
 Feature: the Alpha Skills and Vanilla Skills Expanded def fixes survived loading
 
   @requires:sarg.alphaskills
