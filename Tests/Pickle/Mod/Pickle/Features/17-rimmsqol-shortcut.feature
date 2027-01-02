@@ -60,6 +60,8 @@ Feature: RIMMSQOL reveals and hides the SkillIcons shortcut
     Then RIMMSQOL holds no choice for the main button "SkillIcons_Settings"
     And RIMMSQOL's settings file records no choice for the main button "SkillIcons_Settings"
 
+  # The scale step waits seven frames or more, and a 1.7 frame takes about 1.5 s on the software-rendered runner.
+  @timeout:30
   Scenario: the revealed shortcut remains usable at 150 percent interface scale
     Given Nelim's Pickle Tools: the interface scale is 150 percent
     When RIMMSQOL reveals the main button "SkillIcons_Settings"
