@@ -62,6 +62,7 @@ What is reused and how it differs is detailed in ATTRIBUTION.md. This mod is MIT
 Source code on GitHub (https://github.com/vbardales/Rimworld-Skill-Icons)</description>
   <supportedVersions>
     <li>1.6</li>
+    <li>1.7</li>
   </supportedVersions>
   <modDependencies>
     <li>

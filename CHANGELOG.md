@@ -3,6 +3,12 @@
 Format inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This file serves the repository and the writing of Steam patch notes; RimWorld does not display it in game.
 
+## [1.2.0] - 2027-01-02
+
+### Added
+
+- RimWorld 1.7 support, declared in `Mod/About/About.xml`. The same assemblies serve 1.6 and 1.7, with or without Vanilla Skills Expanded.
+
 ## [1.1.0] - 2026-12-28
 
 ### Added

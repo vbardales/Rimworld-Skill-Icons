@@ -95,7 +95,7 @@ Accepted: drop `candidate`. Refused: delete. Approved images stay until an accep
 
 ## Dependencies and DLCs
 
-**No DLC is required.** `supportedVersions` declares 1.6 only (1.7 pending full green pass) and `loadFolders.xml` branches on `vanillaexpanded.skills` (`IfModActive` -> `1.6/VSE`, `IfModNotActive` -> `1.6/Vanilla`).
+**No DLC is required.** `supportedVersions` declares 1.6 and 1.7 and `loadFolders.xml` branches on `vanillaexpanded.skills` (`IfModActive` -> `1.6/VSE`, `IfModNotActive` -> `1.6/Vanilla`).
 
 | Declared | packageId | Actually required |
 |---|---|---|
@@ -144,6 +144,16 @@ Written at upload time, in the Change Notes tab, and easy to forget because noth
 until the form is already open. Unlike the description, these DO go out again on every update -
 they are the one field of the page that can be corrected freely. BBCode works.
 
+### 1.2.0
+
+```text
+[h3]1.2.0 - Skill Icons[/h3]
+
+[list]
+[*][b]RimWorld 1.7 is now supported[/b], with or without Vanilla Skills Expanded. Nothing changes on 1.6.
+[/list]
+```
+
 ### 1.1.0
 
 ```text
@@ -157,7 +167,7 @@ they are the one field of the page that can be corrected freely. BBCode works.
 
 ### Next version
 
-Write the change note here as a fenced block under `### <version>` before the dry-run (the CI reads it from the commit). Sent notes (1.0.0, 1.0.2, 1.0.3): `docs/runs/publication-sent-texts-2026-09-to-10.md`; the latest published version is 1.0.3.
+Write the change note here as a fenced block under `### <version>` before the dry-run (the CI reads it from the commit). Sent notes (1.0.0, 1.0.2, 1.0.3): `docs/runs/publication-sent-texts-2026-09-to-10.md`; the latest published version is 1.1.0.
 
 ## Steam description
 
