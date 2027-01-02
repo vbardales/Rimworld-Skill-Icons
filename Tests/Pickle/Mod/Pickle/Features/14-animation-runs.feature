@@ -17,7 +17,8 @@
 # AS_BlindPassion_Elevated and AS_NudistPassion are not. If that table changes, these four defNames
 # are the first thing to re-check - a count that drifts falls a passion back to its static icon
 # with no error, which is the failure the table's own comment warns about.
-@timeout:30 @requires:sarg.alphaskills
+# 30 frames take about 45 s on the 1.7 runner.
+@timeout:120 @requires:sarg.alphaskills
 Feature: the animated passions actually animate
 
   Background:
